@@ -1,0 +1,123 @@
+ <!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shirin.home</title>
+<style>
+body {
+  background: #fff7ed;
+  color: #794653;
+  font-family: Tahoma, Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+}
+header { padding: 25px; }
+h1 { color: #a25f70; }
+section {
+  background: #efd2cb;
+  padding: 30px 15px;
+}
+button {
+  background: #a25f70;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 5px;
+}
+article {
+  background: white;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 15px;
+}
+footer { padding: 25px; }
+</style>
+</head>
+<body>
+<header>
+<button onclick="changeLanguage('fa')">فارسی</button>
+<button onclick="changeLanguage('tr')">Türkçe</button>
+<h1>Shirin.home</h1>
+<h2>خانه شیرین</h2>
+</header>
+<section>
+<h2 id="welcome">طعم خانه، با عشق</h2>
+<p id="intro">مزه‌ها، سالادها و دسرهای خانگی</p>
+</section>
+<h2 id="menu">منوی خانه شیرین</h2>
+<article>
+<h3 id="food1">حمص</h3>
+<p>150 TL</p>
+<button onclick="add(150)">+</button>
+<button onclick="remove(150)">−</button>
+</article>
+<article>
+<h3 id="food2">سالاد کیسیر</h3>
+<p>150 TL</p>
+<button onclick="add(150)">+</button>
+<button onclick="remove(150)">−</button>
+</article>
+<article>
+<h3 id="food3">سن سباستین</h3>
+<p>180 TL</p>
+<button onclick="add(180)">+</button>
+<button onclick="remove(180)">−</button>
+</article>
+<section>
+<h3 id="cart">مجموع سفارش آزمایشی</h3>
+<h2 id="total">0 TL</h2>
+<button onclick="resetCart()">Reset</button>
+<p id="note">قیمت‌ها آزمایشی هستند</p>
+</section>
+<footer>
+<p>Shirin.home</p>
+<p>İstanbul · Esenyurt</p>
+<a href="https://www.instagram.com/shirin.home/">Instagram</a>
+</footer>
+<script>
+let total = 0;
+let items = [];
+function showTotal() {
+  document.getElementById('total').textContent = total + ' TL';
+}
+function add(price) {
+  items.push(price);
+  total += price;
+  showTotal();
+}
+function remove(price) {
+  let i = items.indexOf(price);
+  if(i !== -1) {
+    items.splice(i,1);
+    total -= price;
+  }
+  showTotal();
+}
+function resetCart() {
+  items = [];
+  total = 0;
+  showTotal();
+}
+function changeLanguage(language) {
+  let fa = language === 'fa';
+  document.documentElement.lang = language;
+  document.documentElement.dir = fa ? 'rtl' : 'ltr';
+  const words = {
+    welcome: ['طعم خانه، با عشق','Evin tadı, sevgiyle'],
+    intro: ['مزه‌ها، سالادها و دسرهای خانگی','Ev yapımı mezeler, salatalar ve tatlılar'],
+    menu: ['منوی خانه شیرین','Menümüz'],
+    food1: ['حمص','Humus'],
+    food2: ['سالاد کیسیر','Kısır'],
+    food3: ['سن سباستین','San Sebastian'],
+    cart: ['مجموع سفارش آزمایشی','Deneme sipariş toplamı'],
+    note: ['قیمت‌ها آزمایشی هستند','Fiyatlar örnektir']
+  };
+  Object.keys(words).forEach(id => {
+    document.getElementById(id).textContent = words[id][fa ? 0 : 1];
+  });
+}
+</script>
+</body>
+</html>
